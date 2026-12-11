@@ -9,12 +9,15 @@
 #include "../core/Models.h"
 #include "../core/Recommender.h"
 #include "../storage/FileStorage.h"
+#include "../../member3/core/WorkoutPlanner.h"  // Member 3: General Tree + Queue
 
 namespace ft {
 
 class Page;
 
-enum PageId { PG_LOGIN = 0, PG_HOME, PG_ONBOARD, PG_RESULT, PG_TREE, PG_COUNT };
+enum PageId { PG_LOGIN = 0, PG_HOME, PG_ONBOARD, PG_RESULT, PG_TREE,
+              PG_PLANNER, PG_SCHEDULE, PG_HIERARCHY,  // Member 3 screens
+              PG_COUNT };
 
 struct App {
     HWND hwnd = nullptr;
@@ -23,6 +26,7 @@ struct App {
 
     // sidebar controls (shown on every page except login)
     HWND nav[4] = {};
+    HWND nav3[3] = {};  // Member 3 sidebar items: Weekly planner, Schedule, Hierarchy
     std::vector<HWND> chrome;
 
     // session
@@ -37,6 +41,11 @@ struct App {
     std::map<std::string, WorkoutTemplate> templates;
     Recommendation rec;
     bool haveRec = false;
+
+    // Member 3 data structures (General Tree of weekly plans + Queue of upcoming workouts)
+    WorkoutPlanner planner;
+    std::string plannerUser;  // whose saved plan is loaded into `planner`
+    int plannerDay = 0;       // day selected in the planner / schedule screens (0 = Monday)
 
     // onboarding state
     int onboardStep = 0;

@@ -1,0 +1,54 @@
+# Exercises offered in the Weekly planner drop-downs.
+# Category|Name|default sets|default reps (0 = none)|default seconds (0 = none)
+# Add your own lines here; every exercise of data/workout_templates.txt is added automatically.
+Cardio|Brisk walk|1|0|1800
+Cardio|Jogging|1|0|1200
+Cardio|Cycling|1|0|1800
+Cardio|Treadmill incline walk|1|0|1200
+Cardio|Elliptical|1|0|1200
+Cardio|Rowing machine|1|0|900
+Cardio|Stair climbing|1|0|900
+Cardio|Swimming|1|0|1800
+Cardio|Jump rope|3|0|60
+Cardio|Jumping jacks|3|0|45
+Cardio|High knees|4|0|30
+Cardio|Mountain climbers|3|0|30
+Cardio|Sprint intervals|8|0|30
+Cardio|Burpees|3|10|0
+Lower body|Bodyweight squats|3|15|0
+Lower body|Goblet squats|3|12|0
+Lower body|Barbell squats|4|8|0
+Lower body|Lunges|3|12|0
+Lower body|Split squats|3|10|0
+Lower body|Step-ups|3|12|0
+Lower body|Glute bridges|3|12|0
+Lower body|Deadlifts|4|6|0
+Lower body|Romanian deadlifts|3|10|0
+Lower body|Leg press|3|12|0
+Lower body|Calf raises|3|15|0
+Upper body|Push-ups|3|12|0
+Upper body|Knee push-ups|3|10|0
+Upper body|Pike push-ups|3|10|0
+Upper body|Pull-ups|3|6|0
+Upper body|Lat pulldown|3|10|0
+Upper body|Dumbbell rows|3|12|0
+Upper body|Seated row machine|3|12|0
+Upper body|Bench press|4|8|0
+Upper body|Dumbbell bench press|3|10|0
+Upper body|Chest press machine|3|12|0
+Upper body|Overhead press|3|10|0
+Upper body|Lateral raises|3|12|0
+Upper body|Bicep curls|3|12|0
+Upper body|Tricep dips|3|10|0
+Core|Plank|3|0|30
+Core|Side plank|3|0|20
+Core|Hollow hold|3|0|20
+Core|Crunches|3|15|0
+Core|Bicycle crunches|3|20|0
+Core|Russian twists|3|20|0
+Core|Leg raises|3|12|0
+Core|Dead bug|3|10|0
+Mobility|Stretching|1|0|600
+Mobility|Yoga flow|1|0|1200
+Mobility|Foam rolling|1|0|600
+Mobility|Hip mobility routine|1|0|600

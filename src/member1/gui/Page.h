@@ -40,6 +40,8 @@ inline void App::goTo(int page) {
     for (HWND h : chrome) ShowWindow(h, sidebar ? SW_SHOW : SW_HIDE);
     int active = page == PG_HOME ? 0 : page == PG_ONBOARD ? 1 : page == PG_RESULT ? 2 : page == PG_TREE ? 3 : -1;
     for (int i = 0; i < 4; ++i) ui::setSelected(nav[i], i == active);
+    int active3 = page == PG_PLANNER ? 0 : page == PG_SCHEDULE ? 1 : page == PG_HIERARCHY ? 2 : -1;
+    for (int i = 0; i < 3; ++i) ui::setSelected(nav3[i], i == active3);
     pages[page]->show(true);
     pages[page]->onEnter();
     refresh();

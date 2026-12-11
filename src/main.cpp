@@ -13,6 +13,9 @@
 #include "member1/gui/Page.h"
 #include "member1/gui/ResultPage.h"
 #include "member1/gui/TreePage.h"
+#include "member3/gui/HierarchyPage.h"
+#include "member3/gui/PlannerPage.h"
+#include "member3/gui/SchedulePage.h"
 
 using namespace ft;
 
@@ -125,6 +128,9 @@ static void drawButton(DRAWITEMSTRUCT* d) {
         }
         break;
     }
+    case ui::BTN_ROW:  // Member 3 list rows (see member3/gui/RowButton.h)
+        ui::paintRowButton(dc, hw, r, pressed, label, g_app->fontBold, font, g_app->fontSmall);
+        break;
     case ui::BTN_CHIP:
         ui::fillRound(dc, r, h, sel ? theme::LIME : (pressed ? theme::PALE : theme::WHITE),
                       sel ? theme::LIME_DARK : theme::BORDER, sel ? 2 : 1);
@@ -156,6 +162,10 @@ static LRESULT CALLBACK WndProc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp) {
         if (!g_app) return 0;
         int id = LOWORD(wp), code = HIWORD(wp);
         if (code == EN_SETFOCUS || code == EN_KILLFOCUS) { g_app->refresh(); return 0; }  // focus ring on text boxes
+        if (code == CBN_SELCHANGE) {  // Member 3 drop-down lists: tell the current page
+            if (g_app->current >= 0) g_app->pages[g_app->current]->onCommand(id);
+            return 0;
+        }
         if (code != BN_CLICKED) return 0;
         switch (id) {  // sidebar
         case ID_NAV_HOME: g_app->returnToReview = false; g_app->goTo(PG_HOME); return 0;
@@ -163,6 +173,9 @@ static LRESULT CALLBACK WndProc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp) {
         case ID_NAV_PLAN: g_app->openPlan(); return 0;
         case ID_NAV_TREE: g_app->openTree(); return 0;
         case ID_NAV_LOGOUT: g_app->logout(); return 0;
+        case ID_NAV_PLANNER: g_app->goTo(PG_PLANNER); return 0;      // Member 3
+        case ID_NAV_SCHEDULE: g_app->goTo(PG_SCHEDULE); return 0;
+        case ID_NAV_HIER: g_app->goTo(PG_HIERARCHY); return 0;
         }
         if (g_app->current >= 0) g_app->pages[g_app->current]->onCommand(id);
         return 0;
@@ -209,6 +222,7 @@ int WINAPI WinMain(HINSTANCE hInst, HINSTANCE, LPSTR, int nShow) {
     std::string dir = path;
     dir = dir.substr(0, dir.find_last_of("\\/"));
     storage::init(dir + "/data");
+    planstore::init(dir + "/data");  // Member 3: weekly plan files live in data/users
 
     std::vector<DecisionRule> rules;
     if (!storage::loadTemplates(app.templates) || !storage::loadRules(rules)) {
@@ -241,6 +255,12 @@ int WINAPI WinMain(HINSTANCE hInst, HINSTANCE, LPSTR, int nShow) {
         app.nav[i] = ui::button(app.hwnd, navIds[i], navText[i], 16, 108 + i * 56, 198, 48, app.fontNormal, ui::BTN_NAV);
         app.chrome.push_back(app.nav[i]);
     }
+    const char* nav3Text[3] = {"Weekly planner", "Schedule", "Hierarchy"};  // Member 3
+    int nav3Ids[3] = {ID_NAV_PLANNER, ID_NAV_SCHEDULE, ID_NAV_HIER};
+    for (int i = 0; i < 3; ++i) {
+        app.nav3[i] = ui::button(app.hwnd, nav3Ids[i], nav3Text[i], 16, 108 + (4 + i) * 56, 198, 48, app.fontNormal, ui::BTN_NAV);
+        app.chrome.push_back(app.nav3[i]);
+    }
     app.chrome.push_back(ui::button(app.hwnd, ID_NAV_LOGOUT, "Log out", 16, layout::H - 76, 198, 48, app.fontNormal, ui::BTN_NAV));
 
     app.pages[PG_LOGIN] = new LoginPage(app);
@@ -248,6 +268,9 @@ int WINAPI WinMain(HINSTANCE hInst, HINSTANCE, LPSTR, int nShow) {
     app.pages[PG_ONBOARD] = new OnboardingPage(app);
     app.pages[PG_RESULT] = new ResultPage(app);
     app.pages[PG_TREE] = new TreePage(app);
+    app.pages[PG_PLANNER] = new PlannerPage(app);  // Member 3
+    app.pages[PG_SCHEDULE] = new SchedulePage(app);
+    app.pages[PG_HIERARCHY] = new HierarchyPage(app);
     for (Page* p : app.pages) { p->create(); p->show(false); }
     for (HWND hc : app.chrome) ShowWindow(hc, SW_HIDE);
 
